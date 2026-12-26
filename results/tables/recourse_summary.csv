@@ -1,0 +1,17 @@
+exercise,setting,method,condition,n_reps,advice_correct_%,advice_correct_cnn_flagged_%,sparsity_mean_changed,validity_%,feasibility_%,rf_says_clean_%,disagreement_cnn_flawed_rf_clean_%
+jumping_jack,global,dice,rushed,5.0,40.0,,1.75,100.0,100.0,20.0,0.0
+jumping_jack,global,dice,shallow,9.0,0.0,,1.5555555555555556,100.0,100.0,0.0,0.0
+jumping_jack,global,exemplar,rushed,5.0,20.0,,1.0,100.0,100.0,20.0,0.0
+jumping_jack,global,exemplar,shallow,9.0,0.0,,1.0,100.0,100.0,0.0,0.0
+lunge,global,dice,rushed,9.0,88.88888888888889,,1.7777777777777777,100.0,100.0,0.0,0.0
+lunge,global,dice,shallow,10.0,30.0,,1.7142857142857142,100.0,100.0,30.0,0.0
+lunge,global,exemplar,rushed,9.0,100.0,,1.0,100.0,100.0,0.0,0.0
+lunge,global,exemplar,shallow,10.0,40.0,,1.2857142857142858,100.0,100.0,30.0,0.0
+squat,global,dice,rushed,19.0,78.94736842105263,83.33333333333334,2.263157894736842,100.0,100.0,0.0,0.0
+squat,global,dice,shallow,20.0,40.0,47.05882352941176,1.9444444444444444,100.0,100.0,10.0,0.0
+squat,global,exemplar,rushed,19.0,15.789473684210526,16.666666666666664,1.2105263157894737,73.68421052631578,100.0,0.0,0.0
+squat,global,exemplar,shallow,20.0,0.0,0.0,1.5,94.44444444444444,100.0,10.0,0.0
+squat,user,dice,rushed,19.0,47.368421052631575,50.0,1.4210526315789473,68.42105263157895,100.0,0.0,0.0
+squat,user,dice,shallow,20.0,25.0,17.647058823529413,2.0,100.0,77.77777777777779,10.0,0.0
+squat,user,exemplar,rushed,19.0,0.0,0.0,0.8421052631578947,52.63157894736842,100.0,0.0,0.0
+squat,user,exemplar,shallow,20.0,10.0,5.88235294117647,0.6666666666666666,50.0,100.0,10.0,0.0

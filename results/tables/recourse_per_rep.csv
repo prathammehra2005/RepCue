@@ -1,0 +1,223 @@
+subject,exercise,condition,setting,method,method_used,cnn_flagged,rf_flawed,n_changed,valid,feasible,correct,advice
+P01,squat,rushed,global,dice,dice,True,True,2,True,True,True,You're dropping too fast — control the descent. | Come up a little more slowly and under control.
+P01,squat,rushed,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P01,squat,rushed,user,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P01,squat,rushed,user,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P01,squat,shallow,global,dice,dice,True,True,2,True,True,True,Increase your range of motion — squat deeper.
+P01,squat,shallow,global,exemplar,exemplar,True,True,2,True,True,False,Move with a bit more intent on the way down.
+P01,squat,shallow,user,dice,dice,True,True,2,True,True,True,Increase your range of motion — squat deeper. | Move with a bit more intent on the way down.
+P01,squat,shallow,user,exemplar,exemplar,True,True,2,True,True,True,Increase your range of motion — squat deeper. | Move with a bit more intent on the way down.
+P01,squat,shallow,global,dice,dice,True,True,2,True,True,True,Move with a bit more intent on the way down. | Increase your range of motion — squat deeper.
+P01,squat,shallow,global,exemplar,exemplar,True,True,1,True,True,False,Move with a bit more intent on the way down.
+P01,squat,shallow,user,dice,dice,True,True,2,True,True,False,Lower yourself more slowly — count to two on the way down. | Move with a bit more intent on the way down.
+P01,squat,shallow,user,exemplar,exemplar,True,True,1,True,True,False,Move with a bit more intent on the way down.
+P01,squat,rushed,global,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | You're dropping too fast — control the descent.
+P01,squat,rushed,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P01,squat,rushed,user,dice,dice,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P01,squat,rushed,user,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P01,squat,rushed,global,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | You're dropping too fast — control the descent.
+P01,squat,rushed,global,exemplar,exemplar,True,True,1,True,True,False,Come up a little more slowly and under control.
+P01,squat,rushed,user,dice,dice,True,True,2,True,True,False,Come up a little more slowly and under control. | Move with a bit more intent on the way down.
+P01,squat,rushed,user,exemplar,exemplar,True,True,1,True,True,False,Come up a little more slowly and under control.
+P01,squat,shallow,global,dice,dice,True,True,2,True,True,False,Lower yourself more slowly — count to two on the way down. | Move with a bit more intent on the way down.
+P01,squat,shallow,global,exemplar,exemplar,True,True,1,True,True,False,Move with a bit more intent on the way down.
+P01,squat,shallow,user,dice,dice,True,True,2,True,True,False,Move with a bit more intent on the way down.
+P01,squat,shallow,user,exemplar,exemplar,True,True,1,True,True,False,Move with a bit more intent on the way down.
+P01,squat,rushed,global,dice,dice,True,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P01,squat,rushed,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P01,squat,rushed,user,dice,dice,True,True,2,True,True,True,You're dropping too fast — control the descent. | Come up a little more slowly and under control.
+P01,squat,rushed,user,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P01,squat,rushed,global,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | You're dropping too fast — control the descent.
+P01,squat,rushed,global,exemplar,exemplar,True,True,1,True,True,False,Come up a little more slowly and under control.
+P01,squat,rushed,user,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | You're dropping too fast — control the descent.
+P01,squat,rushed,user,exemplar,exemplar,True,True,1,True,True,False,Come up a little more slowly and under control.
+P01,squat,shallow,global,dice,dice,True,True,2,True,True,False,Come up a little more slowly and under control.
+P01,squat,shallow,global,exemplar,exemplar,True,True,1,True,True,False,
+P01,squat,shallow,user,dice,dice,True,True,1,True,True,False,Move with a bit more intent on the way down.
+P01,squat,shallow,user,exemplar,exemplar,True,True,1,True,True,False,
+P01,squat,shallow,global,dice,dice,True,True,2,True,True,False,Move with a bit more intent on the way down.
+P01,squat,shallow,global,exemplar,exemplar,True,True,1,True,True,False,Move with a bit more intent on the way down.
+P01,squat,shallow,user,dice,dice,True,True,2,True,True,True,Increase your range of motion — squat deeper. | Move with a bit more intent on the way down.
+P01,squat,shallow,user,exemplar,exemplar,True,True,1,True,True,False,
+P01,squat,shallow,global,dice,dice,True,True,2,True,True,False,Lower yourself more slowly — count to two on the way down. | Move with a bit more intent on the way down.
+P01,squat,shallow,global,exemplar,exemplar,True,True,1,True,True,False,Move with a bit more intent on the way down.
+P01,squat,shallow,user,dice,dice,True,True,2,True,True,False,Come up a little more slowly and under control. | Move with a bit more intent on the way down.
+P01,squat,shallow,user,exemplar,exemplar,True,True,1,True,True,False,Move with a bit more intent on the way down.
+P01,squat,rushed,global,dice,dice,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P01,squat,rushed,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P01,squat,rushed,user,dice,dice,True,True,2,True,True,True,You're dropping too fast — control the descent. | Come up a little more slowly and under control.
+P01,squat,rushed,user,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P02,squat,shallow,global,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | Increase your range of motion — squat deeper.
+P02,squat,shallow,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P02,squat,shallow,user,dice,dice,True,True,2,True,True,False,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P02,squat,shallow,user,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,rushed,global,dice,dice,True,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Move with a bit more intent on the way down.
+P02,squat,rushed,global,exemplar,exemplar,True,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P02,squat,rushed,user,dice,dice,True,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.
+P02,squat,rushed,user,exemplar,exemplar,True,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P02,squat,shallow,global,dice,dice,True,True,2,True,True,False,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P02,squat,shallow,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P02,squat,shallow,user,dice,dice,True,True,2,True,True,False,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P02,squat,shallow,user,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,rushed,global,dice,dice,True,True,3,True,True,True,You're dropping too fast — control the descent. | Come up a little more slowly and under control.
+P02,squat,rushed,global,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,rushed,user,dice,exemplar(fallback):none,True,True,0,False,,False,
+P02,squat,rushed,user,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,shallow,global,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | Increase your range of motion — squat deeper.
+P02,squat,shallow,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Move with a bit more intent on the way down.
+P02,squat,shallow,user,dice,dice,True,True,2,True,False,False,Move with a bit more intent on the way down. | Come up a little more slowly and under control.
+P02,squat,shallow,user,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,shallow,global,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | Increase your range of motion — squat deeper.
+P02,squat,shallow,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P02,squat,shallow,user,dice,dice,True,True,2,True,True,False,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P02,squat,shallow,user,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,rushed,global,dice,dice,True,True,3,True,True,True,You're dropping too fast — control the descent. | Come up a little more slowly and under control.
+P02,squat,rushed,global,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,rushed,user,dice,exemplar(fallback):none,True,True,0,False,,False,
+P02,squat,rushed,user,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,rushed,global,dice,dice,True,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | Come up a little more slowly and under control.
+P02,squat,rushed,global,exemplar,exemplar,True,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | Come up a little more slowly and under control.
+P02,squat,rushed,user,dice,exemplar(fallback):none,True,True,0,False,,False,
+P02,squat,rushed,user,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,shallow,global,dice,dice,True,True,2,True,True,False,Come up a little more slowly and under control. | You're dropping too fast — control the descent.
+P02,squat,shallow,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P02,squat,shallow,user,dice,dice,True,True,2,True,True,False,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P02,squat,shallow,user,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,rushed,global,dice,dice,True,True,3,True,True,True,You're dropping too fast — control the descent. | Lower yourself more slowly — count to two on the way down.
+P02,squat,rushed,global,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,rushed,user,dice,exemplar(fallback):none,True,True,0,False,,False,
+P02,squat,rushed,user,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,rushed,global,dice,dice,True,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P02,squat,rushed,global,exemplar,exemplar,True,True,2,True,True,True,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P02,squat,rushed,user,dice,dice,True,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P02,squat,rushed,user,exemplar,exemplar:none,True,True,0,False,,False,
+P02,squat,shallow,global,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | Increase your range of motion — squat deeper.
+P02,squat,shallow,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P02,squat,shallow,user,dice,dice,True,True,2,True,True,False,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P02,squat,shallow,user,exemplar,exemplar:none,True,True,0,False,,False,
+P03,squat,rushed,global,dice,dice,True,True,3,True,True,True,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P03,squat,rushed,global,exemplar,exemplar:none,True,True,0,False,,False,
+P03,squat,rushed,user,dice,exemplar(fallback):none,True,True,0,False,,False,
+P03,squat,rushed,user,exemplar,exemplar:none,True,True,0,False,,False,
+P03,lunge,shallow,global,dice,fallback,,False,1,,True,True,Increase your range of motion — lunge deeper.
+P03,lunge,shallow,global,exemplar,fallback,,False,1,,True,True,Increase your range of motion — lunge deeper.
+P03,lunge,shallow,global,dice,fallback,,False,1,,True,True,Increase your range of motion — lunge deeper.
+P03,lunge,shallow,global,exemplar,fallback,,False,1,,True,True,Increase your range of motion — lunge deeper.
+P03,squat,shallow,global,dice,dice,True,True,1,True,True,False,Come up a little more slowly and under control.
+P03,squat,shallow,global,exemplar,exemplar,True,True,1,True,True,False,Come up a little more slowly and under control.
+P03,squat,shallow,user,dice,dice,True,True,2,True,False,True,Increase your range of motion — squat deeper. | Come up a little more slowly and under control.
+P03,squat,shallow,user,exemplar,exemplar:none,True,True,0,False,,False,
+P03,lunge,rushed,global,dice,dice,,True,2,True,True,True,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P03,lunge,rushed,global,exemplar,exemplar,,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.
+P03,lunge,rushed,global,dice,dice,,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Increase your range of motion — lunge deeper.
+P03,lunge,rushed,global,exemplar,exemplar,,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.
+P03,jumping_jack,shallow,global,dice,dice,,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | You're dropping too fast — control the descent.
+P03,jumping_jack,shallow,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P03,lunge,rushed,global,dice,dice,,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.
+P03,lunge,rushed,global,exemplar,exemplar,,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.
+P03,lunge,rushed,global,dice,dice,,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Increase your range of motion — lunge deeper.
+P03,lunge,rushed,global,exemplar,exemplar,,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.
+P03,squat,rushed,global,dice,dice,True,True,3,True,True,True,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P03,squat,rushed,global,exemplar,exemplar:none,True,True,0,False,,False,
+P03,squat,rushed,user,dice,exemplar(fallback):none,True,True,0,False,,False,
+P03,squat,rushed,user,exemplar,exemplar:none,True,True,0,False,,False,
+P03,squat,shallow,global,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | Increase your range of motion — squat deeper.
+P03,squat,shallow,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P03,squat,shallow,user,dice,dice,True,True,2,True,False,False,Come up a little more slowly and under control.
+P03,squat,shallow,user,exemplar,exemplar:none,True,True,0,False,,False,
+P03,squat,shallow,global,dice,dice,True,True,3,True,True,True,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P03,squat,shallow,global,exemplar,exemplar:none,True,True,0,False,,False,
+P03,squat,shallow,user,dice,dice,True,True,3,True,False,False,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P03,squat,shallow,user,exemplar,exemplar:none,True,True,0,False,,False,
+P04,lunge,shallow,global,dice,dice,,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Increase your range of motion — lunge deeper.
+P04,lunge,shallow,global,exemplar,exemplar,,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Increase your range of motion — lunge deeper.
+P04,jumping_jack,rushed,global,dice,dice,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P04,jumping_jack,rushed,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P04,lunge,rushed,global,dice,dice,,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Hold briefly at the bottom before coming up.
+P04,lunge,rushed,global,exemplar,exemplar,,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.
+P04,jumping_jack,shallow,global,dice,dice,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P04,jumping_jack,shallow,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P04,squat,shallow,global,dice,dice,True,True,2,True,True,False,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P04,squat,shallow,global,exemplar,exemplar,True,True,2,True,True,False,You're dropping too fast — control the descent. | Come up a little more slowly and under control.
+P04,squat,shallow,user,dice,dice,True,True,2,True,True,False,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P04,squat,shallow,user,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P04,squat,shallow,global,dice,dice,False,True,1,True,True,False,You're dropping too fast — control the descent.
+P04,squat,shallow,global,exemplar,exemplar,False,True,1,True,True,False,Come up a little more slowly and under control.
+P04,squat,shallow,user,dice,dice,False,True,2,True,True,True,Increase your range of motion — squat deeper. | You're dropping too fast — control the descent.
+P04,squat,shallow,user,exemplar,exemplar,False,True,1,True,True,False,Come up a little more slowly and under control.
+P04,lunge,shallow,global,dice,fallback,,False,1,,True,False,Don't overreach — a slightly smaller range is enough.
+P04,lunge,shallow,global,exemplar,fallback,,False,1,,True,False,Don't overreach — a slightly smaller range is enough.
+P04,squat,shallow,global,dice,dice,True,True,2,True,True,False,Come up a little more slowly and under control. | You're dropping too fast — control the descent.
+P04,squat,shallow,global,exemplar,exemplar,True,True,2,True,True,False,You're dropping too fast — control the descent. | Come up a little more slowly and under control.
+P04,squat,shallow,user,dice,dice,True,True,2,True,True,False,Come up a little more slowly and under control. | You're dropping too fast — control the descent.
+P04,squat,shallow,user,exemplar,exemplar,True,True,2,True,True,False,Lower yourself more slowly — count to two on the way down. | Come up a little more slowly and under control.
+P04,squat,rushed,global,dice,dice,True,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | You're dropping too fast — control the descent.
+P04,squat,rushed,global,exemplar,exemplar,True,True,1,True,True,True,You're dropping too fast — control the descent.
+P04,squat,rushed,user,dice,dice,True,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | Come up a little more slowly and under control.
+P04,squat,rushed,user,exemplar,exemplar,True,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | Come up a little more slowly and under control.
+P04,lunge,rushed,global,dice,dice,,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Don't overreach — a slightly smaller range is enough.
+P04,lunge,rushed,global,exemplar,exemplar,,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.
+P04,jumping_jack,shallow,global,dice,dice,,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P04,jumping_jack,shallow,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P04,squat,rushed,global,dice,dice,True,True,2,True,True,True,You're dropping too fast — control the descent. | Lower yourself more slowly — count to two on the way down.
+P04,squat,rushed,global,exemplar,exemplar,True,True,2,True,True,True,You're dropping too fast — control the descent. | Come up a little more slowly and under control.
+P04,squat,rushed,user,dice,dice,True,True,2,True,True,True,You're dropping too fast — control the descent. | Come up a little more slowly and under control.
+P04,squat,rushed,user,exemplar,exemplar:none,True,True,0,False,,False,
+P05,jumping_jack,rushed,global,dice,dice,,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | Move with a bit more intent on the way down.
+P05,jumping_jack,rushed,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P05,lunge,rushed,global,dice,dice,,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Hold briefly at the bottom before coming up.
+P05,lunge,rushed,global,exemplar,exemplar,,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.
+P05,jumping_jack,shallow,global,dice,dice,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P05,jumping_jack,shallow,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P05,squat,rushed,global,dice,dice,False,True,2,True,True,False,Come up a little more slowly and under control. | Hold briefly at the bottom before coming up.
+P05,squat,rushed,global,exemplar,exemplar,False,True,1,True,True,False,Come up a little more slowly and under control.
+P05,squat,rushed,user,dice,dice,False,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P05,squat,rushed,user,exemplar,exemplar,False,True,1,True,True,False,Come up a little more slowly and under control.
+P05,lunge,rushed,global,dice,dice,,True,2,True,True,False,Don't overreach — a slightly smaller range is enough. | You can lower yourself a little faster.
+P05,lunge,rushed,global,exemplar,exemplar,,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.
+P05,lunge,shallow,global,dice,dice,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P05,lunge,shallow,global,exemplar,exemplar,,True,1,True,True,False,Lower yourself more slowly — count to two on the way down.
+P05,lunge,shallow,global,dice,dice,,True,2,True,True,False,Lower yourself more slowly — count to two on the way down.
+P05,lunge,shallow,global,exemplar,exemplar,,True,2,True,True,True,Lower yourself more slowly — count to two on the way down. | Increase your range of motion — lunge deeper.
+P05,jumping_jack,rushed,global,dice,dice,,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | Come up a little more slowly and under control.
+P05,jumping_jack,rushed,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P05,jumping_jack,shallow,global,dice,dice,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P05,jumping_jack,shallow,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P05,jumping_jack,shallow,global,dice,dice,,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | Move with a bit more intent on the way down.
+P05,jumping_jack,shallow,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P05,jumping_jack,shallow,global,dice,dice,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P05,jumping_jack,shallow,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P05,squat,rushed,global,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P05,squat,rushed,global,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P05,squat,rushed,user,dice,dice,True,True,2,True,True,True,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P05,squat,rushed,user,exemplar,exemplar,True,True,2,True,True,False,Come up a little more slowly and under control. | Smooth it out — avoid bouncing at the bottom.
+P06,squat,shallow,global,dice,fallback,False,False,1,,True,False,Move with a bit more intent on the way down.
+P06,squat,shallow,global,exemplar,fallback,False,False,1,,True,False,Move with a bit more intent on the way down.
+P06,squat,shallow,user,dice,fallback,False,False,1,,True,False,Move with a bit more intent on the way down.
+P06,squat,shallow,user,exemplar,fallback,False,False,1,,True,False,Move with a bit more intent on the way down.
+P06,jumping_jack,rushed,global,dice,fallback,,False,1,,True,True,You're dropping too fast — control the descent.
+P06,jumping_jack,rushed,global,exemplar,fallback,,False,1,,True,True,You're dropping too fast — control the descent.
+P06,lunge,shallow,global,dice,dice,,True,2,True,True,False,Hold briefly at the bottom before coming up.
+P06,lunge,shallow,global,exemplar,exemplar,,True,1,True,True,False,Lower yourself more slowly — count to two on the way down.
+P06,jumping_jack,rushed,global,dice,dice,,True,2,True,True,True,Smooth it out — avoid bouncing at the bottom. | Lower yourself more slowly — count to two on the way down.
+P06,jumping_jack,rushed,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P06,squat,rushed,global,dice,dice,True,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | Come up a little more slowly and under control.
+P06,squat,rushed,global,exemplar,exemplar,True,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | Come up a little more slowly and under control.
+P06,squat,rushed,user,dice,dice,True,True,4,True,True,True,Smooth it out — avoid bouncing at the bottom. | You're dropping too fast — control the descent.
+P06,squat,rushed,user,exemplar,exemplar:none,True,True,0,False,,False,
+P06,lunge,shallow,global,dice,dice,,True,1,True,True,False,Don't linger at the bottom — keep the rep flowing.
+P06,lunge,shallow,global,exemplar,exemplar,,True,1,True,True,False,Lower yourself more slowly — count to two on the way down.
+P06,lunge,shallow,global,dice,dice,,True,2,True,True,False,Come up a little more slowly and under control. | Lower yourself more slowly — count to two on the way down.
+P06,lunge,shallow,global,exemplar,exemplar,,True,1,True,True,False,Lower yourself more slowly — count to two on the way down.
+P06,lunge,shallow,global,dice,dice,,True,2,True,True,False,Hold briefly at the bottom before coming up.
+P06,lunge,shallow,global,exemplar,exemplar,,True,1,True,True,False,Lower yourself more slowly — count to two on the way down.
+P06,jumping_jack,shallow,global,dice,dice,,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | Hold briefly at the bottom before coming up.
+P06,jumping_jack,shallow,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P06,jumping_jack,shallow,global,dice,dice,,True,2,True,True,False,Smooth it out — avoid bouncing at the bottom. | You're dropping too fast — control the descent.
+P06,jumping_jack,shallow,global,exemplar,exemplar,,True,1,True,True,False,Smooth it out — avoid bouncing at the bottom.
+P06,squat,shallow,global,dice,fallback,False,False,1,,True,False,Hold briefly at the bottom before coming up.
+P06,squat,shallow,global,exemplar,fallback,False,False,1,,True,False,Hold briefly at the bottom before coming up.
+P06,squat,shallow,user,dice,fallback,False,False,1,,True,True,Increase your range of motion — squat deeper.
+P06,squat,shallow,user,exemplar,fallback,False,False,1,,True,True,Increase your range of motion — squat deeper.
+P06,lunge,rushed,global,dice,dice,,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.
+P06,lunge,rushed,global,exemplar,exemplar,,True,1,True,True,True,Lower yourself more slowly — count to two on the way down.

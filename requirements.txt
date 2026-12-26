@@ -1,0 +1,11 @@
+# Tested with Python 3.12 on Windows 11 (CPU only). Exact versions used for the report: results/environment.txt
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+torch>=2.4          # CPU build is enough: pip install torch --index-url https://download.pytorch.org/whl/cpu
+dice-ml>=0.11
+matplotlib>=3.8
+streamlit>=1.40     # only needed for the demo app
+pytest>=8           # only needed for the tests
+tabulate>=0.9       # optional: nicer tables in results/summary.md

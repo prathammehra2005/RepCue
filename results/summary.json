@@ -1,0 +1,182 @@
+{
+  "synthetic": false,
+  "rep_counting_vs_protocol_target": [
+    {
+      "exercise": "jumping_jack",
+      "recordings": 14.0,
+      "MAE": 0.42857142857142855,
+      "exact_match": 0.6428571428571429
+    },
+    {
+      "exercise": "lunge",
+      "recordings": 14.0,
+      "MAE": 0.5,
+      "exact_match": 0.7142857142857143
+    },
+    {
+      "exercise": "squat",
+      "recordings": 24.0,
+      "MAE": 0.125,
+      "exact_match": 0.875
+    },
+    {
+      "exercise": "all",
+      "recordings": 52.0,
+      "MAE": 0.3076923076923077,
+      "exact_match": 0.7692307692307693
+    }
+  ],
+  "rep_counting": [
+    {
+      "exercise": "lunge",
+      "recordings": 1.0,
+      "MAE": 0.0,
+      "exact_match": 1.0
+    },
+    {
+      "exercise": "squat",
+      "recordings": 3.0,
+      "MAE": 0.0,
+      "exact_match": 1.0
+    },
+    {
+      "exercise": "all",
+      "recordings": 4.0,
+      "MAE": 0.0,
+      "exact_match": 1.0
+    }
+  ],
+  "exercise_rf_loso": {
+    "accuracy": "0.849 \u00b1 0.113",
+    "macro_f1": "0.837 \u00b1 0.125",
+    "cm": [
+      [
+        143,
+        36,
+        0
+      ],
+      [
+        28,
+        115,
+        4
+      ],
+      [
+        0,
+        3,
+        137
+      ]
+    ]
+  },
+  "exercise_cnn_loso": {
+    "accuracy": "0.823 \u00b1 0.139",
+    "macro_f1": "0.805 \u00b1 0.165",
+    "cm": [
+      [
+        147,
+        32,
+        0
+      ],
+      [
+        38,
+        108,
+        1
+      ],
+      [
+        0,
+        2,
+        138
+      ]
+    ]
+  },
+  "quality_rf_loso": {
+    "macro_f1": "0.735 \u00b1 0.177",
+    "accuracy": "0.783 \u00b1 0.133",
+    "cm": [
+      [
+        48,
+        12,
+        0
+      ],
+      [
+        10,
+        38,
+        12
+      ],
+      [
+        2,
+        3,
+        54
+      ]
+    ]
+  },
+  "quality_rf_within": {
+    "macro_f1": "0.922 \u00b1 0.020",
+    "accuracy": "0.922 \u00b1 0.020"
+  },
+  "quality_cnn_loso": {
+    "macro_f1": "0.677 \u00b1 0.195",
+    "accuracy": "0.756 \u00b1 0.141",
+    "cm": [
+      [
+        40,
+        19,
+        1
+      ],
+      [
+        14,
+        39,
+        7
+      ],
+      [
+        3,
+        0,
+        56
+      ]
+    ]
+  },
+  "quality_cnn_within": {
+    "macro_f1": "0.988 \u00b1 0.023",
+    "accuracy": "0.989 \u00b1 0.023"
+  },
+  "quality_lunge_rf_loso": {
+    "macro_f1": "0.588 \u00b1 0.249",
+    "subjects": [
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ]
+  },
+  "quality_lunge_cnn_loso": {
+    "macro_f1": "0.308 \u00b1 0.128",
+    "subjects": [
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ]
+  },
+  "quality_jumping_jack_rf_loso": {
+    "macro_f1": "0.641 \u00b1 0.130",
+    "subjects": [
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ]
+  },
+  "quality_jumping_jack_cnn_loso": {
+    "macro_f1": "0.642 \u00b1 0.186",
+    "subjects": [
+      "P03",
+      "P04",
+      "P05",
+      "P06"
+    ]
+  },
+  "sensor_ablation": {
+    "acc_only": "0.527 \u00b1 0.238",
+    "gyro_only": "0.629 \u00b1 0.176",
+    "both": "0.677 \u00b1 0.195"
+  }
+}

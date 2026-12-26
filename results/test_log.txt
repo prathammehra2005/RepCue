@@ -1,0 +1,14 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0 -- C:\Program Files\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\prath\Downloads\repcue
+plugins: anyio-4.14.1, langsmith-0.10.2
+collecting ... collected 5 items
+
+tests/test_pipeline.py::test_loader_resamples_to_50hz PASSED             [ 20%]
+tests/test_pipeline.py::test_loader_reads_phyphox_zip_with_separate_sensor_files PASSED [ 40%]
+tests/test_pipeline.py::test_counts_and_depth PASSED                     [ 60%]
+tests/test_pipeline.py::test_rushed_reps_are_faster PASSED               [ 80%]
+tests/test_pipeline.py::test_coaching_and_correctness PASSED             [100%]
+
+============================== 5 passed in 3.10s ==============================

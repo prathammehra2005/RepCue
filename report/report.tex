@@ -1,0 +1,313 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,booktabs,amsmath,amssymb,cite,url,algorithmic,algorithm,array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[hidelinks]{hyperref}
+\input{numbers.tex}
+\newcommand{\PrathamRoll}{2410110247}
+\newcommand{\TanmayRoll}{2410110483}
+
+\begin{document}
+
+\title{RepCue: Explainable Squat-Quality Coaching\\from a Single Pocketed Phone Sensor}
+
+\author{\IEEEauthorblockN{Pratham Mehra}
+\IEEEauthorblockA{Roll No.\ \PrathamRoll\\
+Shiv Nadar University\\
+CSD361 -- Introduction to Machine Learning}
+\and
+\IEEEauthorblockN{Tanmay Makhija}
+\IEEEauthorblockA{Roll No.\ \TanmayRoll\\
+Shiv Nadar University\\
+CSD361 -- Introduction to Machine Learning}}
+
+\maketitle
+
+\begin{abstract}
+Feedback on exercise form normally needs a coach or a camera. PoseGuru, our base paper, corrects yoga poses from camera landmarks with algorithmic recourse and was evaluated on synthetically perturbed poses. We ask whether the same explainable-correction idea works with a single wearable sensor and with \emph{real} mistakes. A phone in the trouser pocket records accelerometer and gyroscope signals at 50~Hz while a person performs squats, lunges and jumping jacks as clean, shallow or rushed repetitions. RepCue counts the repetitions, classifies each one, and for flawed repetitions finds the smallest change in interpretable features (range of motion, descent time, \ldots) that would make it clean, using DiCE counterfactuals restricted to a feasible range, and turns it into a coaching sentence. A 1D-CNN on the raw six-channel signal is the primary model; a Random Forest on hand-crafted features is the baseline. Our dataset has \NReps{} repetitions from \NSubjects{} people. In leave-one-person-out evaluation, exercise recognition reaches a macro-F1 of \ExRF{} (Random Forest) and \ExCNN{} (CNN), and squat quality \QRFLoso{} and \QCNNLoso{} (chance is 0.33). Both models are far better on people they have already seen, so generalisation across people is the main limit. Because the mistakes were performed on purpose, we can check the advice: DiCE names the performed mistake for most rushed squats but fewer shallow ones. With few participants, all results are indicative.
+\end{abstract}
+
+\begin{IEEEkeywords}
+wearable sensors, repetition counting, exercise form assessment, 1D convolutional neural network, counterfactual explanations, explainable AI
+\end{IEEEkeywords}
+
+\section{Introduction}
+\subsection{Motivation}
+Correct exercise form prevents injury and makes training effective, but most people train without a coach. Camera-based feedback needs set-up, lighting and a clear line of sight, and many people will not film themselves. A phone, however, is already in the pocket and contains an accelerometer and a gyroscope. If a pocketed phone could count repetitions, tell good repetitions from bad ones and say what to change, form feedback would need no extra hardware.
+
+\subsection{Problem statement and objectives}
+\textbf{Problem.} Given the inertial signals of a single phone in the trouser pocket during a set of an exercise, (i) count the repetitions, (ii) classify every repetition as clean, shallow (too small a range) or rushed (too fast), and (iii) tell the user the smallest change that would have turned a flawed repetition into a clean one. \textbf{Objectives.} (1) Build an end-to-end pipeline from raw sensor files to feedback. (2) Compare an end-to-end 1D-CNN with a classical Random Forest on hand-crafted features. (3) Generate counterfactual coaching in an interpretable feature space and check it against the mistake that was actually performed. (4) Measure how well all of this generalises to people not seen in training.
+
+\subsection{Approach and contributions}
+PoseGuru~\cite{poseguru} corrects poses by searching, in camera-landmark space, for the smallest change that flips a classifier from ``wrong'' to ``right'' (algorithmic recourse~\cite{wachter,dice}). We keep the idea and change the sensor and the evidence. Our contributions are:
+\begin{itemize}
+\item a dataset of \NReps{} labelled repetitions from \NSubjects{} people recorded with one pocketed phone, with deliberately performed shallow and rushed repetitions;
+\item a 1D-CNN on the raw inertial window (primary model) compared with a Random Forest on interpretable features (baseline);
+\item counterfactual coaching in the interpretable feature space, evaluated against the \emph{known} mistake of each repetition, with per-user and global feasible ranges;
+\item an evaluation that is strict about generalisation (leave-one-person-out) and honest about its limits.
+\end{itemize}
+We only target errors a thigh-mounted sensor can see (depth and speed). Knee valgus, a rounded back or heel lift are out of scope, and feedback is relative (``increase your range of motion''), not metric.
+
+\section{Related Work}
+\subsection{Base paper: PoseGuru}
+PoseGuru~\cite{poseguru} addresses explainable pose correction for yoga. A pose is described by body landmarks extracted from a camera image. A classifier decides whether the pose is correct. For an incorrect pose, the method searches for the smallest change to the landmark coordinates that makes the classifier answer ``correct'', guided by an exemplar pose of the target class and constrained to what is feasible for that person's body. The change tells the user which joints to move and in which direction. The method is evaluated on synthetically perturbed poses.
+
+\subsection{Counterfactual explanations and DiCE}
+A counterfactual explanation states the minimal change to an input that would alter a model's decision~\cite{wachter}. DiCE~\cite{dice} generates such counterfactuals under constraints on which features may vary and in which range. We use DiCE as the main generator of RepCue's advice.
+
+\subsection{Inertial sensing}
+Smartphone inertial sensors are widely used as data loggers. We record with phyphox~\cite{phyphox} and use it only as such; the method does not depend on the logging app.
+
+\subsection{Research gap and our contribution}
+Table~\ref{tab:vs} summarises the differences. PoseGuru needs a camera and was evaluated on \emph{synthetic} errors, so it is unknown whether its recourse idea works with a single cheap wearable sensor, and whether the advice it produces names the mistake a person actually makes. RepCue addresses both: it uses a pocketed phone and it is evaluated on real, deliberately performed mistakes, which gives ground truth for the advice.
+\begin{table}[t]
+\centering\caption{PoseGuru versus RepCue.}\label{tab:vs}
+\footnotesize
+\begin{tabular}{@{}p{0.2\columnwidth}p{0.34\columnwidth}p{0.36\columnwidth}@{}}
+\toprule
+ & PoseGuru & RepCue \\ \midrule
+Sensor & camera landmarks & pocket phone IMU \\
+Unit & one static pose & one repetition \\
+Classifier & pose correct? & clean / shallow / rushed \\
+Reference & class exemplar & global or user's own clean reps \\
+Recourse space & joint coordinates & interpretable features \\
+Constraints & user anatomy & user's calibration range \\
+Evaluation & synthetic errors & real, labelled errors \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=0.86\textwidth]{figures/workflow.png}
+\caption{RepCue workflow: from a raw phyphox recording to a coaching sentence for each flawed repetition.}\label{fig:flow}
+\end{figure*}
+
+\section{Proposed Methodology}
+\subsection{Overview and workflow}
+Figure~\ref{fig:flow} shows the workflow and Algorithm~\ref{alg:rep} the inference procedure. The recording is preprocessed, split into repetitions, and every repetition is classified. For flawed repetitions a counterfactual search produces the advice.
+\begin{algorithm}[t]
+\caption{RepCue inference for one recording}\label{alg:rep}
+\small
+\begin{algorithmic}[1]
+\REQUIRE recording $R$, CNN $g$, Random Forest $f$, feasible range $[\ell,u]$, exemplar $e$
+\STATE resample $R$ to 50 Hz, low-pass filter, compute thigh angle $\theta$
+\STATE $\mathcal{R}\leftarrow$ \textsc{Segment}$(\theta)$
+\FOR{each repetition $r\in\mathcal{R}$}
+\STATE $W\leftarrow$ resample $r$ to a $6\times128$ window; $x\leftarrow$ features$(r)$
+\STATE $\hat y\leftarrow g(W)$
+\IF{$\hat y\neq$ clean}
+\STATE $x'\leftarrow$ \textsc{Counterfactual}$(f,x,[\ell,u],e)$
+\STATE output a sentence for each feature that changed
+\ENDIF
+\ENDFOR
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Preprocessing and thigh angle}
+Signals are resampled to 50~Hz by linear interpolation (the two sensors have separate timestamps) and low-passed with a zero-phase 4th-order Butterworth filter (5~Hz); the first and last second are trimmed. The gravity direction $\hat g_k$ in the phone frame comes from a gyroscope--accelerometer complementary filter,
+\begin{equation}
+\hat g_k=\frac{(1-\alpha)\,\bigl(\hat g_{k-1}-\Delta t\,\omega_k\times\hat g_{k-1}\bigr)+\alpha\,\hat a_k}{\bigl\|(1-\alpha)(\cdots)+\alpha\,\hat a_k\bigr\|},
+\label{eq:cf}
+\end{equation}
+with $\alpha=\Delta t/(\tau+\Delta t)$, $\tau=1$~s, gyroscope $\omega_k$ and normalised accelerometer $\hat a_k$. Because the phone's long axis is aligned with the thigh by protocol, the thigh angle used for \emph{segmentation} is the angle between $\hat g_k$ and that axis. It needs no ``standing'' reference, which proved fragile when recordings begin with the phone being pocketed. It under-reads range of motion when the phone sits tilted in the pocket, and the tilt differs between recordings. Once repetitions are found, the angle used for the \emph{features} of squats and lunges is therefore
+\begin{equation}
+\theta_k=\arccos\bigl(\hat g_k\cdot\hat g_{\mathrm{rest}}\bigr),
+\label{eq:theta}
+\end{equation}
+where $\hat g_{\mathrm{rest}}$ is the median gravity direction at the segmentation baselines between repetitions; $\theta_k$ is the thigh rotation itself. Movement acceleration is the acceleration minus a 0.3~Hz gravity estimate.
+
+\subsection{Repetition segmentation}
+For squats and lunges, \texttt{scipy.signal.find\_peaks}~\cite{scipy} is applied to the thigh angle (minimum spacing 0.8~s, prominence at least 30\% of the 5--95\% span and 8$^\circ$). A repetition runs from the baseline before a peak to the baseline after it (10\% of the way from baseline to peak) and must return at least half as far as it descended. For jumping jacks the thigh angle has no clean single peak per repetition, so we count landing impacts in the movement-acceleration magnitude (minimum gap 0.25~s, prominence 25\% of the span) and group two landings (legs out, legs in) into one repetition. The segmentation settings were fixed before the final evaluation.
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{figures/signal_example.png}
+\caption{Thigh angle of real squats by one person under the three conditions, with detected repetitions shaded. Shallow squats reach a much smaller angle; rushed squats are faster.}\label{fig:sig}
+\end{figure}
+
+\subsection{Interpretable features}
+For each repetition we compute eight features: range of motion (thigh-angle range), descent duration, ascent duration, tempo ratio, peak angular velocity, mean jerk, bottom pause, and repetition duration. Each can be said out loud and maps to a coaching sentence (Table~\ref{tab:feat}). No automatic feature generation is used.
+\begin{table}[t]
+\centering\caption{Interpretable features and the sentence they can trigger.}\label{tab:feat}
+\scriptsize
+\begin{tabular}{@{}p{0.25\columnwidth}p{0.66\columnwidth}@{}}
+\toprule
+Feature & Sentence when the counterfactual changes it \\ \midrule
+range\_of\_motion & ``Increase your range of motion --- squat deeper.'' \\
+descent\_duration & ``Lower yourself more slowly --- count to two on the way down.'' \\
+ascent\_duration & ``Drive up a little more decisively.'' \\
+tempo\_ratio & ``Even out your down and up phases.'' (not varied in recourse) \\
+peak\_velocity & ``You're dropping too fast --- control the descent.'' \\
+mean\_jerk & ``Smooth it out --- avoid bouncing at the bottom.'' \\
+bottom\_pause & ``Hold briefly at the bottom before coming up.'' \\
+rep\_duration & context only \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Models and why we chose them}
+\textbf{1D-CNN (primary).} A 1D convolutional network learns its own representation from the raw signal, so it does not depend on our hand-made features and can pick up shapes we did not think of. Each repetition is resampled to 128 samples, giving a $6\times128$ window (3 accelerometer, 3 gyroscope axes), z-scored per channel with training-fold statistics only. The network has three convolution blocks with batch normalisation~\cite{bn} and ReLU, global average pooling, dropout and a linear layer (Table~\ref{tab:hp}). It is trained with a class-weighted cross-entropy,
+\begin{equation}
+\mathcal{L}=-\frac{1}{N}\sum_{i=1}^{N} w_{y_i}\log p_{i,y_i},\qquad w_c=\frac{N}{C\,N_c},
+\label{eq:loss}
+\end{equation}
+using Adam~\cite{adam}. Training-time augmentation applies a small random 3-D rotation shared by both sensors (pocket orientation), amplitude scaling, time warping and Gaussian noise.
+
+\textbf{Random Forest (baseline).} A Random Forest~\cite{rf} on the eight features is the classical, interpretable comparison. It handles few samples well and needs no normalisation, which makes it a fair baseline for a small dataset.
+
+\textbf{Counterfactual model.} DiCE explains the decision of a given classifier. We explain a Random Forest over six controllable features (range of motion, descent, ascent, peak velocity, jerk, bottom pause), trained per exercise on the labelled repetitions of the training people. Tempo ratio and duration are derived from descent and ascent and are not varied independently.
+\begin{table}[t]
+\centering\caption{Main configuration and hyperparameters.}\label{tab:hp}
+\scriptsize
+\begin{tabular}{@{}L{0.25\columnwidth}L{0.66\columnwidth}@{}}
+\toprule
+Component & Setting \\ \midrule
+CNN layers & Conv(6$\to$32,k=7), Conv(32$\to$64,k=5), Conv(64$\to$128,k=3), each with BatchNorm+ReLU; MaxPool(2) after the first two; global average pooling; dropout 0.3; linear \\
+CNN training & Adam, lr $10^{-3}$, weight decay $10^{-4}$, batch 32, up to 80 epochs, early stopping (patience 12) on a validation person, seed 0 \\
+Augmentation & rotation $\le10^\circ$, scale $\pm10\%$, time warp $\pm10\%$, noise 2\% of channel std \\
+Random Forest & 300 trees, balanced class weights, seed 0, other scikit-learn defaults \\
+Filtering & Butterworth 4th order, 5 Hz, zero phase; complementary filter $\tau=1$ s \\
+Segmentation & spacing 0.8 s, prominence $\ge\max(30\%\,\mathrm{span},8^\circ)$; jacks: gap 0.25 s, prominence 25\% \\
+Window length & $T=128$ samples per repetition \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Counterfactual coaching}
+For a flawed repetition with feature vector $x$, we look for
+\begin{equation}
+\begin{split}
+x^\star&=\arg\min_{x'}\;\bigl\|(x'-x)/s\bigr\|_1\\
+&\text{s.t. } f(x')=\text{clean},\;x'_j\in[\ell_j,u_j],
+\end{split}
+\label{eq:cf2}
+\end{equation}
+with the scale $s$ the feature standard deviation and $[\ell_j,u_j]$ the permitted range. We compare (i) DiCE~\cite{dice} with random search and (ii) a simple exemplar-guided search that moves one or two features towards the exemplar (the median clean repetition) until the classifier flips. The permitted range is either \emph{global} (spanned by clean repetitions of the other people) or \emph{user} (spanned by the person's own calibration squats), widened by 10\% and always including the current value. Each changed feature and its direction is mapped to a sentence (Table~\ref{tab:feat}). If the classifier already calls the repetition clean (a disagreement with the CNN), the feature farthest from the exemplar is used.
+
+\section{Experimental Setup}
+\subsection{Dataset description}
+\textbf{Source and size.} The dataset was collected by us. A phone (one device for everyone) was placed in the right front trouser pocket, screen against the leg, top pointing down, and recorded with phyphox~\cite{phyphox}. \NSubjects{} volunteers took part; they are identified only by anonymous IDs. There are \NRecordings{} recordings of about \TotalMinutes{} minutes in total, containing \NReps{} repetitions. Each person performed 5 calibration squats and then sets of 10 repetitions of squats, lunges and jumping jacks as clean, shallow (small range) or rushed (fast, bouncing, no pause); \NFullSubjects{} people completed every exercise under every condition, the others fewer. Table~\ref{tab:data} gives the repetition counts. \textbf{Attributes.} Each sample has six channels at 50~Hz: accelerometer (including gravity) $x,y,z$ in m/s$^2$ and gyroscope $x,y,z$ in rad/s. After segmentation, each repetition has eight interpretable features and a $6\times128$ raw window. \textbf{Targets.} The exercise (squat / lunge / jumping jack) and the quality (clean / shallow / rushed). \textbf{Availability.} There is no public source: the dataset was collected by the authors and is included in the code submission under \texttt{data/raw} with its labels in \texttt{data/meta/recordings.csv}.
+\begin{table}[t]
+\centering\caption{Repetitions per exercise and condition (detected).}\label{tab:data}
+\footnotesize
+\input{tab_data.tex}
+\end{table}
+
+\subsection{Preprocessing}
+\textbf{Cleaning and missing values.} The sensors never produced missing samples; the only gaps are that the accelerometer and gyroscope have separate timestamps, so both are linearly interpolated onto one 50~Hz grid, and the first and last second (pocketing and unpocketing) are cut. \textbf{Encoding.} Class labels are mapped to integer indices. \textbf{Feature selection.} None: all eight features are used by the Random Forest; the counterfactual space uses six (see above). \textbf{Normalisation.} The CNN input is z-scored per channel with statistics from the training fold only; the Random Forest needs no scaling.
+
+\subsection{Exploratory data analysis}
+Table~\ref{tab:eda} shows squat features by condition. Shallow squats have a much smaller range of motion (57 against 87 degrees), whereas rushed squats are as deep as clean ones but much faster: shorter descent, higher peak velocity and about twice the jerk, with a shorter bottom pause. Speed features therefore identify rushed squats, depth identifies shallow ones, and clean and shallow squats overlap in speed. The standard deviations show large variation between repetitions and people.
+\begin{table}[t]
+\centering\caption{Squat features by condition (mean $\pm$ std over repetitions).}\label{tab:eda}
+\footnotesize
+\input{tab_eda.tex}
+\end{table}
+
+\subsection{Training, validation and test split}
+We use leave-one-person-out (LOSO) cross-validation: in each fold one person is the test set and never appears in training. For the CNN, one of the remaining people is held out as a validation person for early stopping, so a fold uses about two thirds of the people for training, one sixth for validation and one sixth for testing; the Random Forest uses all remaining people for training. Scores are mean $\pm$ standard deviation over test people. As a contrast we also run a random stratified 5-fold split over repetitions, in which the same people appear in training and test. Quality classification (clean / shallow / rushed) is trained and tested on squats only, the exercise for which all people recorded all three conditions; exercise recognition uses all repetitions.
+
+\subsection{Environment}
+Everything is written in Python 3.12 on Windows 11, on a CPU-only laptop (Intel Core i7-1360P, 16 GB RAM). Libraries: NumPy, pandas, SciPy~\cite{scipy}, scikit-learn~\cite{sklearn} (Random Forest, metrics), PyTorch~\cite{pytorch} (CNN), dice-ml~\cite{dice} (counterfactuals), matplotlib and Streamlit (figures, demo). Random seeds are fixed.
+
+\subsection{Experimental procedure and evaluation metrics}
+\textbf{Procedure.} For each fold we train the models on the training people and predict on the test person; \texttt{evaluate.py} produces every table and figure. \textbf{Classification metrics.} Accuracy; per-class precision, recall and F1; the macro-averaged F1 $=\frac1C\sum_c F1_c$, which weights classes equally; and the confusion matrix. \textbf{Repetition counting.} Mean absolute error and exact-match rate against a target count. \textbf{Advice.} Using the performed mistake as ground truth (shallow $\to$ more range of motion; rushed $\to$ longer descent or lower peak velocity): the share of advice naming the correct mistake, the number of features changed (sparsity), the share of counterfactuals that flip the classifier (validity) and the share within the permitted range (feasibility).
+
+\section{Experimental Results and Discussion}
+\subsection{Exercise recognition and squat quality}
+\begin{table}[t]
+\centering\caption{Accuracy and macro-F1 (mean $\pm$ std over folds). LOSO = test person never seen in training.}\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}L{0.37\columnwidth}L{0.26\columnwidth}L{0.26\columnwidth}@{}}
+\toprule
+Task / metric & Random Forest & 1D-CNN \\ \midrule
+Exercise (LOSO) acc. & \ExRFAcc & \ExCNNAcc \\
+Exercise (LOSO) macro-F1 & \ExRF & \ExCNN \\
+Squat quality (LOSO) acc. & \QRFLosoAcc & \QCNNLosoAcc \\
+Squat quality (LOSO) macro-F1 & \QRFLoso & \QCNNLoso \\
+Squat quality, same people in train and test, macro-F1 & \QRFWithin & \QCNNWithin \\ \bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:main} shows the main results. On new people the Random Forest is slightly ahead of the CNN on both tasks, but the differences are smaller than the standard deviations across people, so we do not claim that either model is better. Both are well above chance (0.33 for three balanced classes). When the same people appear in training and test, both models score far higher, and the CNN profits most (\QCNNWithin{} against \QRFWithin{}).
+
+\textbf{Why the models behave like this.} The Random Forest sees speed and depth summaries that are partly comparable between people, and it is a low-capacity model for about 300 squat repetitions. The CNN has many more parameters and can fit a person's idiosyncratic movement shape, which helps when that person is in the training set and not when the test person moves differently. This is consistent with its large generalisation gap, but we did not test it directly. Figure~\ref{fig:cm} shows which classes are confused.
+\begin{figure}[t]
+\centering\includegraphics[width=0.72\columnwidth]{figures/cm_quality_cnn.png}
+\caption{Squat quality, CNN, LOSO confusion matrix (counts and row-normalised share).}\label{fig:cm}
+\end{figure}
+
+\textbf{Exercise recognition.} Figure~\ref{fig:cmex} shows the Random Forest's confusion matrix. Jumping jacks are almost always recognised, whereas squats and lunges are confused with each other about one time in five in both directions, plausibly because both are controlled knee-bend movements.
+\begin{figure}[t]
+\centering\includegraphics[width=0.62\columnwidth]{figures/cm_exercise_rf.png}
+\caption{Exercise recognition, Random Forest, LOSO confusion matrix.}\label{fig:cmex}
+\end{figure}
+
+\textbf{Per class.} Table~\ref{tab:cls} gives precision and recall. Rushed squats are the easiest class for both models, in line with the exploratory analysis (speed features separate them). Clean and shallow are harder to separate from each other, which Fig.~\ref{fig:cm} shows as the main confusion: a person's shallow squat can be close to another person's clean one.
+\begin{table}[t]
+\centering\caption{Squat quality per class, LOSO (all test people pooled).}\label{tab:cls}
+\footnotesize
+\input{tab_perclass.tex}
+\end{table}
+
+\textbf{Per person.} Table~\ref{tab:person} shows the macro-F1 for each test person. The scores range from \PersonMinCNN{} to \PersonMaxCNN{} for the CNN and from \PersonMinRF{} to \PersonMaxRF{} for the Random Forest, and the two models are not strong on the same people. The large spread, not the mean, is the main finding: how well a model transfers depends heavily on whose repetitions it is asked about.
+\begin{table}[t]
+\centering\caption{Squat quality macro-F1 per left-out person.}\label{tab:person}
+\footnotesize
+\input{tab_perperson.tex}
+\end{table}
+
+\textbf{Feature importance.} In the Random Forest fitted on all squats (descriptive only) the most important features are \texttt{\ImpTopOne} (\ImpTopOneVal), \texttt{\ImpTopTwo} (\ImpTopTwoVal) and \texttt{\ImpTopThree} (\ImpTopThreeVal): jerk and peak velocity describe rushing and bouncing, range of motion describes depth.
+
+\subsection{Other exercises}
+Only \NLungeSubj{} (lunge) and \NJackSubj{} (jumping jack) people have all three conditions, so these results are exploratory: LOSO macro-F1 for lunges is \QLungeCNN{} (CNN, about chance) and \QLungeRF{} (RF), and for jumping jacks \QJackCNN{} (CNN) and \QJackRF{} (RF).
+
+\subsection{Repetition counting}
+Only \IndepFiles{} recordings have a count taken by a partner, which is too few for a meaningful independent test, so we compare detected counts with the protocol target (10 repetitions, 5 for calibration). This is not independent ground truth, because a person may have done a different number. Over all recordings the exact-match rate is \CountExactAll{} (mean absolute error \CountMAEAll{} repetitions); Table~\ref{tab:count} gives it by exercise. Squats are counted best and jumping jacks worst. The jumping-jack landing gap was chosen on the first five people; the sixth person provided an out-of-sample check.
+\begin{table}[t]
+\centering\caption{Detected versus protocol-target repetition counts.}\label{tab:count}
+\footnotesize
+\input{tab_counting.tex}
+\end{table}
+
+\subsection{Counterfactual coaching}
+\begin{table}[t]
+\centering\caption{Advice for squats (LOSO). Correct = names the performed mistake (\%), $k$ = mean features changed, valid and feasible in \%.}\label{tab:cf}
+\footnotesize
+\input{tab_recourse.tex}
+\end{table}
+Table~\ref{tab:cf} reports the evaluation of the advice, using at most 12 randomly chosen flawed repetitions per person to bound run time, so each row rests on about 20 repetitions and the percentages are coarse. DiCE names the performed mistake more often than our simple exemplar search in all four comparisons, and it flips the classifier (validity) every time with the global range. Advice is right for rushed squats more often than for shallow ones: the Random Forest behind the counterfactuals separates shallow squats from clean ones less reliably than rushed ones, and in shallow squats range of motion is not the only feature that differs.
+
+\subsection{Limitations and challenges}
+\textbf{What a pocket cannot see.} The sensor measures thigh rotation and movement, so depth and tempo are visible, but knee alignment, spine posture and weight distribution are not; we did not attempt them. \textbf{Sample size.} With \NSubjects{} people, standard deviations across folds are large and no difference should be read as statistically significant. Scores differ widely between test people, and some people perform ``shallow'' and ``rushed'' much like others perform ``clean''. \textbf{Ground truth.} Shallow and rushed are performed styles, so labels are relative to the person; counts for most recordings are compared with the protocol target, not independent counts. \textbf{Phone placement.} Pocket tilt changes between recordings and made range of motion unreliable until we measured it from the rest posture; a ``standing'' reference estimated from the start of a recording also failed when the phone was still being pocketed. \textbf{Jumping jacks.} The thigh barely rotates, so counting relies on landing impacts and is the weakest part. \textbf{Coverage.} All data come from one phone, one pocket side and one pair of trousers per person. \textbf{Tuning.} Augmentation and network settings were not tuned, because with this few people the differences would be indistinguishable from noise.
+
+\section{Ablation Analysis}
+\textbf{Sensors.} With the CNN on squat quality (LOSO), accelerometer only gives \AblAccOnly{}, gyroscope only \AblGyroOnly{} and both \AblBoth{}: the two sensors together are best, and the gyroscope alone carries more information than the accelerometer alone.
+
+\textbf{Training-set size.} Increasing the number of training people from \LCFirstN{} to \LCLastN{} moves the CNN's macro-F1 from \LCCNNFirst{} to \LCCNNLast{} and the Random Forest's from \LCRFFirst{} to \LCRFLast{} (Fig.~\ref{fig:lc}). Both curves are noisy and not monotonic, because each point averages only a few test people, so we read no trend into them beyond the CNN ending higher than it started.
+\begin{figure}[t]
+\centering\includegraphics[width=0.72\columnwidth]{figures/learning_curve.png}
+\caption{Squat-quality macro-F1 against number of training people.}\label{fig:lc}
+\end{figure}
+
+\textbf{Counterfactual method and range.} DiCE versus the simple exemplar search (Table~\ref{tab:cf}): DiCE is better in all four comparisons. Global versus user range: using the person's own calibration range, which tests PoseGuru's personalisation claim in our setting, did \emph{not} help here, since DiCE with the global range was more often correct for both shallow and rushed repetitions. With so few people and repetitions we regard this as inconclusive rather than as evidence against personalisation.
+
+\textbf{Model comparison.} CNN against Random Forest is given in Table~\ref{tab:main}: close on new people, clearly different on people already seen.
+
+\section{Conclusion and Future Work}
+We built RepCue, an end-to-end system that turns the signals of a pocketed phone into repetition counts, per-repetition quality verdicts and counterfactual coaching sentences, and evaluated it on \NReps{} real repetitions from \NSubjects{} people. \textbf{Objectives.} The pipeline objective was achieved and is demonstrated by a working application. Squats are counted well (\CountExactSquat{} exact against the protocol target) and exercises are recognised with macro-F1 of \ExRF{} (RF) and \ExCNN{} (CNN). Squat quality is separated clearly above chance on unseen people (\QRFLoso{} and \QCNNLoso{}) but not reliably, and scores vary strongly between people. The coaching objective was partly achieved: the advice often names the performed mistake, especially for rushed squats, but less often for shallow ones, and the personalisation benefit claimed for exemplar-based recourse was not confirmed. \textbf{Limitations.} The main limits are the small number of people, one device, targets taken from the protocol rather than independent counts, and exploratory results for lunges and jumping jacks. \textbf{Future work.} (i) Record many more people and several phones and pocket sides; (ii) collect independent partner counts for every set; (iii) combine the CNN with the feature-based model, since they are strong on different people; (iv) fine-tune on a few calibration repetitions of a new user; (v) improve jumping-jack handling; and (vi) run the analysis on the phone for live feedback.
+
+\section*{Acknowledgment}
+We thank the volunteers who recorded the data, and our instructor for guidance on the project direction.
+
+\section*{Code availability}
+All code, the dataset, the trained models and result logs are in the submitted code folder; \texttt{python scripts/run\_all.py} rebuilds the dataset from the raw phyphox files, regenerates every table and figure used here, and retrains the demonstration models, and the README gives all steps. A synthetic-signal generator exists only to test that the code runs; no number in this report comes from it.
+
+\begin{thebibliography}{11}
+\bibitem{poseguru} Dittakavi, Callepalli, Maheshwari, Balasubramanian, ``PoseGuru: Landmarks for explainable pose correction using exemplar-guided algorithmic recourse,'' in \emph{CVPR Workshops}, 2025.
+\bibitem{wachter} S.~Wachter, B.~Mittelstadt, C.~Russell, ``Counterfactual explanations without opening the black box,'' \emph{Harvard J.\ Law \& Technology}, vol.~31, no.~2, 2018.
+\bibitem{dice} R.~K.~Mothilal, A.~Sharma, C.~Tan, ``Explaining machine learning classifiers through diverse counterfactual explanations,'' in \emph{Proc.\ ACM FAT*}, 2020.
+\bibitem{phyphox} S.~Staacks, S.~H\"utz, H.~Heinke, C.~Stampfer, ``Advanced tools for smartphone-based experiments: phyphox,'' \emph{Physics Education}, vol.~53, no.~4, 2018.
+\bibitem{rf} L.~Breiman, ``Random forests,'' \emph{Machine Learning}, vol.~45, no.~1, pp.~5--32, 2001.
+\bibitem{adam} D.~P.~Kingma, J.~Ba, ``Adam: A method for stochastic optimization,'' in \emph{ICLR}, 2015.
+\bibitem{bn} S.~Ioffe, C.~Szegedy, ``Batch normalization: Accelerating deep network training by reducing internal covariate shift,'' in \emph{ICML}, 2015.
+\bibitem{scipy} P.~Virtanen \emph{et al.}, ``SciPy 1.0: fundamental algorithms for scientific computing in Python,'' \emph{Nature Methods}, vol.~17, 2020.
+\bibitem{sklearn} F.~Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J.\ Machine Learning Research}, vol.~12, pp.~2825--2830, 2011.
+\bibitem{pytorch} A.~Paszke \emph{et al.}, ``PyTorch: An imperative style, high-performance deep learning library,'' in \emph{Advances in Neural Information Processing Systems}, 2019.
+\end{thebibliography}
+
+\end{document}

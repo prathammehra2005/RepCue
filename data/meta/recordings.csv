@@ -1,0 +1,53 @@
+subject,exercise,condition,set,manual_rep_count,notes,file
+P01,jumping_jack,clean,1,10.0,not partner-counted: 10 read from the signal plot,P01/jumping_jack_clean_1.zip
+P01,lunge,clean,1,10.0,,P01/lunge_clean_1.zip
+P01,squat,calibration,1,5.0,,P01/squat_calibration_1.zip
+P01,squat,clean,1,10.0,,P01/squat_clean_1.zip
+P01,squat,rushed,1,9.0,not partner-counted: 9 clear reps read from the signal plot,P01/squat_rushed_1.zip
+P01,squat,shallow,1,10.0,,P01/squat_shallow_1.zip
+P02,jumping_jack,clean,1,,no partner count recorded,P02/jumping_jack_clean_2.zip
+P02,lunge,clean,1,,no partner count recorded,P02/lunge_clean_2.zip
+P02,squat,calibration,1,,no partner count recorded,P02/squat_2_caliberation.zip
+P02,squat,clean,1,,no partner count recorded,P02/squat_clean_1.zip
+P02,squat,rushed,1,,no partner count recorded,P02/squat_rushed_2.zip
+P02,squat,shallow,1,,no partner count recorded,P02/squat_shallow_2.zip
+P03,jumping_jack,clean,1,,no partner count recorded,P03/jumping_jack_clean_3.zip
+P03,jumping_jack,rushed,1,,no partner count recorded,P03/jumping_jack_rushed_3.zip
+P03,jumping_jack,shallow,1,,no partner count recorded,P03/jumping_jack_shallow_3.zip
+P03,lunge,clean,1,,no partner count recorded,P03/lunge_clean_3.zip
+P03,lunge,rushed,1,,no partner count recorded,P03/lunge_rushed_3.zip
+P03,lunge,shallow,1,,no partner count recorded,P03/lunge_shallow_3.zip
+P03,squat,clean,1,,no partner count recorded,P03/squat_clean_3.zip
+P03,squat,rushed,1,,no partner count recorded,P03/squat_rushed_3.zip
+P03,squat,shallow,1,,no partner count recorded,P03/squat_shallow_3.zip
+P03,squat,calibration,1,,no partner count recorded,P03/squats_calibration_3.zip
+P04,jumping_jack,clean,1,,no partner count recorded,P04/jumping _jack_clean_4.zip
+P04,jumping_jack,rushed,1,,no partner count recorded,P04/jumping_jack_rushed_4.zip
+P04,jumping_jack,shallow,1,,no partner count recorded,P04/jumping_jack_shallow_4.zip
+P04,lunge,clean,1,,no partner count recorded,P04/lunge_clean_4.zip
+P04,lunge,rushed,1,,no partner count recorded,P04/lunge_rushed_4.zip
+P04,lunge,shallow,1,,no partner count recorded,P04/lunge_shallow_4.zip
+P04,squat,calibration,1,,no partner count recorded,P04/squat_caliberation_4.zip
+P04,squat,clean,1,,no partner count recorded,P04/squat_clean_4.zip
+P04,squat,rushed,1,,no partner count recorded,P04/squat_rushed_4.zip
+P04,squat,shallow,1,,no partner count recorded,P04/squat_shallow_4.zip
+P05,jumping_jack,clean,1,,no partner count recorded,P05/jumping_jack_clean_5.zip
+P05,jumping_jack,rushed,1,,no partner count recorded,P05/jumping_jack_rushed_5.zip
+P05,jumping_jack,shallow,1,,no partner count recorded,P05/jumping_jack_shallow_5.zip
+P05,lunge,clean,1,,no partner count recorded,P05/lunge_clean_5.zip
+P05,lunge,rushed,1,,no partner count recorded,P05/lunge_rushed_5.zip
+P05,lunge,shallow,1,,no partner count recorded,P05/lunge_shallow_5.zip
+P05,squat,calibration,1,,no partner count recorded,P05/squat_calibration_5.zip
+P05,squat,clean,1,,no partner count recorded,P05/squat_clean_5.zip
+P05,squat,rushed,1,,no partner count recorded,P05/squat_rushed_5.zip
+P05,squat,shallow,1,,no partner count recorded,P05/squat_shallow_5.zip
+P06,jumping_jack,clean,1,,no partner count recorded,P06/jumping_jack_clean_6.zip
+P06,jumping_jack,rushed,1,,no partner count recorded,P06/jumping_jack_rushed_6.zip
+P06,jumping_jack,shallow,1,,no partner count recorded,P06/jumping_jack_shallow_6.zip
+P06,lunge,clean,1,,no partner count recorded,P06/lunge_clean_6.zip
+P06,lunge,rushed,1,,no partner count recorded,P06/lunge_rushed_6.zip
+P06,lunge,shallow,1,,no partner count recorded,P06/lunge_shallow_6.zip
+P06,squat,calibration,1,,no partner count recorded,P06/squat_calibration_6.zip
+P06,squat,clean,1,,no partner count recorded,P06/squat_clean_6.zip
+P06,squat,rushed,1,,no partner count recorded,P06/squat_rush_6.zip
+P06,squat,shallow,1,,no partner count recorded,P06/squat_shallow_6.zip
